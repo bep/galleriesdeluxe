@@ -36,6 +36,11 @@
 			{{ $styles = $styles | fingerprint }}
 		{{ end }}
 		<link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
+		{{ $localstyles := resources.Get "css/galleriesdeluxe/local-styles.css" | css.Build $options }}
+		{{ if hugo.IsProduction }}
+			{{ $localstyles = $localstyles | fingerprint }}
+		{{ end }}
+		<link href="{{ $localstyles.RelPermalink }}" rel="stylesheet" />
 
 		{{/* Load JavaScript */}}
 		{{ $js := resources.Get "js/galleriesdeluxe/index.js" }}
