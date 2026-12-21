@@ -36,12 +36,13 @@
 			{{ $styles = $styles | fingerprint }}
 		{{ end }}
 		<link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
-		{{ $localstyles := resources.Get "css/galleriesdeluxe/local-styles.css" | css.Build $options }}
-		{{ if hugo.IsProduction }}
-			{{ $localstyles = $localstyles | fingerprint }}
+		{{ with resources.Get "css/galleriesdeluxe/local-styles.css" }}
+			{{ $css := . | css.Build $options }}
+			{{ if hugo.IsProduction }}
+				{{ $css = $css | fingerprint }}
+			{{ end }}
+			<link href="{{ $css.RelPermalink }}" rel="stylesheet" />
 		{{ end }}
-		<link href="{{ $localstyles.RelPermalink }}" rel="stylesheet" />
-
 		{{/* Load JavaScript */}}
 		{{ $js := resources.Get "js/galleriesdeluxe/index.js" }}
 		{{ $params := dict }}
