@@ -24,6 +24,8 @@ These can be overridden either via Hugo config or by adding a CSS file to your p
 
 2. By adding a [assets/css/galleriesdeluxe/vars-custom.css](https://github.com/bep/galleriesdeluxe/blob/main/exampleSite/assets/css/galleriesdeluxe/vars-custom.css) file to your project.
 
+You can also add your own styles, or override theme styles where a variable isn't available, by adding a `css/galleriesdeluxe/local-styles.css` file to your project.
+
 ## Don't want category navigation?
 
 Add this to your `hugo.toml`:
